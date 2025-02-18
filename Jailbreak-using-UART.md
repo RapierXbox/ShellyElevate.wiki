@@ -52,6 +52,7 @@
 * Install the ultra-small launcher: `./adb install ultra-small-launcher.apk`
 * Install the ShellyElevate app: <br>
 `./adb install -g ShellyElevateV2.apk`<br>
+* If you have previously installed ShellyElevate and want to update it, download the newest release and add the `-r` flag when installing. 
 ##### 8. Reboot and Launch
 * Reboot the device with: `./adb shell reboot`
 * After rebooting you are going to be met with a white screen!
