@@ -50,6 +50,16 @@ Retrieve the current humidity level.
     "humidity": 55.3
   }
   ```
+### `GET /getLux`
+Retrieve the current light level in lux.
+
+#### Response
+- **200 OK** (application/json)
+  ```json
+  {
+    "lux": 40
+  }
+  ```
 
 ### `POST /playSound`
 Play an audio file from a given URL.
