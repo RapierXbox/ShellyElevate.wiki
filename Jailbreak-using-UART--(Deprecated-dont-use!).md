@@ -1,4 +1,5 @@
 ### Using UART
+This guide is deprecated use the new one!
 #### Required Software and Tools
 * a [USB2UART](https://aliexpress.com/item/32694152202.html) Adapter
 * a software [PuTTY](https://www.putty.org) for communicating with the USB2UART Adapter
