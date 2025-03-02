@@ -12,7 +12,7 @@
 * You should now be redirected to the developer settings. In here **only!!** enable ABD <br>
 <img src="https://github.com/user-attachments/assets/8ed4c257-b100-4c45-ac91-d37ca61d3dc3" width=350><img/>
 * Now scroll down a bit and click on system information
-# A small window should pop up, scroll down to `persist.adb.tcp.port` and take note of the port.
+# A small window should pop up, scroll down to `persist.adb.tcp.port` and `service.adb.tcp.port`, now take note of the port(s).
 #### Installing everything
 * Connect to your wall display using: <br/>
 `./adb connect <your ip>:<your port>`<sub>you can find the ip in the network settings<sub/><br/>
