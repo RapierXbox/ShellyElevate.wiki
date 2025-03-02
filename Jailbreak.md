@@ -11,6 +11,7 @@
 * You should see the texts (**H**)ardware revision and (**F**)W version. You are going to press them in this order: F,H,F,F,H,F,H,H<br>
 * You should now be redirected to the developer settings. In here **only!!** enable ABD <br>
 <img src="https://github.com/user-attachments/assets/8ed4c257-b100-4c45-ac91-d37ca61d3dc3" width=350><img/>
+* Now fully reboot the device not just the shelly gui.
 #### Installing everything
 * Connect to your wall display using: <br/>
 `./adb connect <your ip>`<sub>you can find the ip in the network settings<sub/><br/>
