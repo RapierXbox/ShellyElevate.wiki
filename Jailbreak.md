@@ -4,6 +4,8 @@ This guide explains how to enable Developer Settings and ADB, disassemble your d
 > [!CAUTION]
 > The Developer Settings are not designed for regular consumers. Discovering these settings required deep snooping in the Stargate app. Changing these settings can lead to bricking your device. Follow this guide precisely and **only enable ADB**. Proceed with caution!
 
+> [!CAUTION]
+> When powering the disassembled Wall Display with the included PSU, ensure that no live wires are exposed. Contact with grid power can result in severe injury or instant death. Only use this method if you know what you are doing.
 ## Required Software and Tools
 
 - **Android Platform Tools**:  
@@ -18,7 +20,7 @@ This guide explains how to enable Developer Settings and ADB, disassemble your d
    Navigate to:  
    **Settings → General → About Device**  
    <br>
-   <img src="https://github.com/user-attachments/assets/7edab26f-a479-4fb3-9574-4d4177fc26ea" width="350" alt="About Device">
+   <img src="https://github.com/user-attachments/assets/7edab26f-a479-4fb3-9574-4d4177fc26ea" width="300" alt="About Device">
 
 2. **Activate Developer Settings**  
    On the *About Device* screen, you will see the texts indicating **(H)ardware revision** and **(F)W version**. Tap them in the following order:  
@@ -27,7 +29,7 @@ This guide explains how to enable Developer Settings and ADB, disassemble your d
 3. **Enable ADB**  
    Once redirected to the Developer Settings, **enable ADB only**.  
    <br>
-   <img src="https://github.com/user-attachments/assets/8ed4c257-b100-4c45-ac91-d37ca61d3dc3" width="350" alt="Developer Settings">
+   <img src="https://github.com/user-attachments/assets/8ed4c257-b100-4c45-ac91-d37ca61d3dc3" width="300" alt="Developer Settings">
 
 ---
 
@@ -36,22 +38,43 @@ This guide explains how to enable Developer Settings and ADB, disassemble your d
 1. **Remove the Backplate**  
    - Unscrew the four screws holding the backplate in place and keep them safe.  
    <br>
-   <img src="https://github.com/RapierXbox/ShellyElevate/assets/65401386/9e2cd91a-49cb-4e09-ba2c-795ce61a37f5" width="350" alt="Removing Backplate">
+   <img src="https://github.com/RapierXbox/ShellyElevate/assets/65401386/9e2cd91a-49cb-4e09-ba2c-795ce61a37f5" width="300" alt="Removing Backplate">
 
 2. **Disconnect the FPC Cable**  
    - Carefully lift the backplate and disconnect the FPC cable from the motherboard.  
    <br>
-   <img src="https://github.com/RapierXbox/ShellyElevate/assets/65401386/e191d87a-7436-48a0-b0da-768f65cfd05b" width="550" alt="Disconnecting FPC Cable">
+   <img src="https://github.com/RapierXbox/ShellyElevate/assets/65401386/e191d87a-7436-48a0-b0da-768f65cfd05b" width="500" alt="Disconnecting FPC Cable">
+3. **Remove the daughterboard**
+   - Remove the three screws securing the small daughterboard.<br>
+   <img src="https://github.com/RapierXbox/ShellyElevate/assets/65401386/0c880fed-36c8-47e6-9321-e538faafdd22" height=300><img/>
+4. **Prepare the Motherboard**
+   - Remove the two highlighted screws.
+   - Carefully lift up the microphone and the wifi antenna.
+   - Now lift up the whole motherboard a bit to make sure its free. <br/>
+   <img src="https://github.com/user-attachments/assets/8d3a47fc-9b20-4113-8209-cd072317c675" width=300><img/>
+5. **Power the Motherboard**
+   - There are two options to do this:
+       1. Using a Bench Top PSU or a chopped USB cable connect these two pins on the daughterboard to 5v and GND: <br/>
+           <img src="https://github.com/user-attachments/assets/773a0637-6956-4be0-8d8e-69728411426d" width=250><img/><sub>picture by luka177<sub/>
+       2. Using the wall PSU provided with the display:<br/>
+           <img src="https://github.com/user-attachments/assets/858e69bd-13b3-4d85-98ed-b47c27034fae" width=250><img/>
+   - Connect the FPC back to the Motherboard and wait for it to **fully** boot up.
+6. **Connect to USB**
+   - Now carefully lift up the motherboard and connect your usb cable. <br/>
+   <img src="https://github.com/user-attachments/assets/f2c9e8ba-1090-4929-882c-b82cc8266ab5" width=250><img/>
 
-3. **Access the Motherboard**  
-   - Remove the screws around the motherboard and lift it up to connect a USB cable.
+> [!TIP]
+> When assembling the wall display at the end of the guide, make sure to watch out for the rubber piece for the lux sensor and ensure it is in its spot. <br/>
+
+<img src="https://github.com/user-attachments/assets/9915a55f-f3b3-4f31-9a04-864044e064cb" width=200><img/>
 
 ## Installing Everything
 
 1. **Connect to Your Wall Display**  
    Run the following command:
    ```bash
-   ./adb connect
+   ./adb usb
+   ./adb devices -l
    ```
 
 2. **Disable the Shelly App**  
@@ -77,6 +100,8 @@ This guide explains how to enable Developer Settings and ADB, disassemble your d
    settings put global adb_enabled 1
    setprop persist.adb.tcp.port 5555
    setprop service.adb.tcp.port 5555
+   stop adbd
+   start adbd
    ```
 4. **Reboot the Device**  
    Reboot using:
