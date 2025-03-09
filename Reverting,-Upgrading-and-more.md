@@ -17,10 +17,12 @@ On this page you will find guides on how to revert to the stock app and more.
 ./adb reboot
 ```
 ### Settings
+You may need to scroll down a bit to see all options:
 - **Find HA URL**: Pressing on this button will find the URL of your homeassistant instance.
 - **Webview URL**: This will probably the url to your homeassistant instance, though you can also set this to **any** other URL.
 - **Switch on Swipe**: This feature switches the relay in the back of the device when you swipe over the display.
 - **Automatic Brightness**: Automaticly adjusts the brightness of the display according to your ambient light level.
 - **Screen Saver**: Fully turn off the display after 45s of no interaction. As soon as you touch the display it will turn on again.
 - **HTTP Server**: Shows the status of the HTTP Server used for interacting with the device. If it didnt start you can start it from here.
+- **Lite Mode**: Only start the HTTP server and not the webview. This can be used if you want to use other applications.
 - **Back**: Saves every setting and reloads the webview.
