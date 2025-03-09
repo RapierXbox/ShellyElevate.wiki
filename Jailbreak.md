@@ -77,8 +77,6 @@ This guide explains how to enable Developer Settings and ADB, disassemble your d
    settings put global adb_enabled 1
    setprop persist.adb.tcp.port 5555
    setprop service.adb.tcp.port 5555
-   stop adbd
-   start adbd
    ```
 4. **Reboot the Device**  
    Reboot using:
