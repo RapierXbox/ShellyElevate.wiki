@@ -131,3 +131,6 @@ This guide explains how to enable Developer Settings and ADB, disassemble your d
    - Tap the button to automatically retrieve the Home Assistant IP.
    - If automatic detection fails, manually enter the URL in the provided text field.
    - Press the back button to save the settings and load Home Assistant.
+
+> [!TIP]
+> Give the wall display a static IP in your router's configuration so it will be easier to connect later on.
