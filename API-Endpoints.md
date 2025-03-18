@@ -235,6 +235,76 @@ All device endpoints are prefixed with `/device/`.
     "lux": 120.5
   }
   ```
+#### POST /device/sleep
+
+- **URL:** `/device/sleep`
+- **Method:** `POST`
+- **Description:** Starts the screen saver.
+- **Response Example:**
+
+  ```json
+  {
+    "success": true,
+  }
+  ```
+#### POST /device/wake
+
+- **URL:** `/device/wake`
+- **Method:** `POST`
+- **Description:** Stops the screen saver.
+- **Response Example:**
+
+  ```json
+  {
+    "success": true,
+  }
+  ```
+#### POST /device/reboot
+
+- **URL:** `/device/reboot`
+- **Method:** `POST`
+- **Description:** Reboots the device. You can only do this 20s after the application is started, to prevent bricking your device.
+
+
+---
+
+### Webview Endpoints
+
+All device endpoints are prefixed with `/webview/`.
+
+#### POST /webview/refresh
+
+- **URL:** `/webview/refresh`
+- **Method:** `POST`
+- **Description:** Refreshes the webview page.
+- **Response Example:**
+
+  ```json
+  {
+    "success": true,
+  }
+  ```
+
+#### POST /webview/inject
+
+- **URL:** `/webview/inject`
+- **Method:** `POST`
+- **Description:** Injects automaticly run JavaScript into the currently displayed website.
+- **POST Request Example:**
+
+  ```json
+  {
+    "javascript": "alert(\"Good Morning!\")"
+  }
+  ```
+
+- **Response Example:**
+
+  ```json
+  {
+    "success": true,
+  }
+  ```
 
 ---
 
