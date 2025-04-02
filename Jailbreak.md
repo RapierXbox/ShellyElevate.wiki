@@ -116,10 +116,12 @@ This guide explains how to enable Developer Settings and ADB, disassemble your d
 1. **Activate the Hidden Buttons**  
    - Tap the **bottom right** of the display **10 times**.
    - Then, tap the **bottom left** of the display **10 times**.
+   - You can also open the settings over adb using: `adb shell am start -n me.rapierxbox.shellyelevatev2/.SettingsActivity`
    <br>
    <img src="https://github.com/user-attachments/assets/d4aabd7e-0bd7-48a0-9560-39342f8197bb" width="200" alt="Hidden Buttons">
    <br>
-   <sub>The invisible buttons are highlighted in red in this image.</sub>
+   <sub>The invisible buttons are highlighted in red in this image.</sub><br/>
+   
 
 2. **Access and Reset Settings (if needed)**  
    - You will enter the settings menu.  
@@ -133,5 +135,6 @@ This guide explains how to enable Developer Settings and ADB, disassemble your d
    - Press the back button to save the settings and load Home Assistant.
 4. **Other Settings**
    - You can read what all settings do [here](https://github.com/RapierXbox/ShellyElevate/wiki/Reverting,-Upgrading-and-more#settings) 
+
 > [!TIP]
 > Give the wall display a static IP in your router's configuration so it will be easier to connect later on.
