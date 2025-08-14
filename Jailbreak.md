@@ -92,6 +92,7 @@ This guide explains how to enable Developer Settings and ADB, disassemble your d
    - **ShellyElevate App:**
      ```bash
      ./adb install -g ShellyElevateV2.apk
+     ./adb shell appops set me.rapierxbox.shellyelevatev2 WRITE_SETTINGS allow
      ```
 5. **Enable ADB over TCP** <br/>
    Execute the following commands to enable ADB permanently:
