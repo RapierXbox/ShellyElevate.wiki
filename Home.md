@@ -38,4 +38,4 @@ If you're new here, the path is roughly:
 
 ---
 
-Original project by [RapierXbox](https://github.com/RapierXbox). [Report issues here](https://github.com/RapierXbox/ShellyElevate/issues).
+Original project by [RapierXbox](https://github.com/RapierXbox). Maintained with great help from [dbochicchio](https://github.com/dbochicchio). [Report issues here](https://github.com/RapierXbox/ShellyElevate/issues).
