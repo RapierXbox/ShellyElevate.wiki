@@ -1,5 +1,31 @@
-* [Home](https://github.com/RapierXbox/ShellyElevate/wiki)
-* [Jailbreak](https://github.com/RapierXbox/ShellyElevate/wiki/Jailbreak)
-* [Integration into Home Assistant](https://github.com/RapierXbox/ShellyElevate/wiki/Integration-into-Home-Assistant)
-* [API Endpoints](https://github.com/RapierXbox/ShellyElevate/wiki/API-Endpoints)
-* [Reverting, Upgrading and more](https://github.com/RapierXbox/ShellyElevate/wiki/Reverting,-Upgrading-and-more)
+### ShellyElevate
+
+[Wiki Home](Home)
+
+**Setup**
+- [Supported Devices](Supported-Devices)
+- [Installation](Installation)
+- [Jailbreak (UART)](Jailbreak)
+- [First-Time Setup](First-Time-Setup)
+- [Configuration Reference](Configuration-Reference)
+
+**Integration**
+- [Home Assistant](Home-Assistant-Integration)
+- [MQTT](MQTT)
+- [HTTP API](HTTP-API)
+- [JavaScript Interface](JavaScript-Interface)
+
+**Features**
+- [Screensavers](Screensavers)
+- [Voice Assistant](Voice-Assistant)
+- [Bluetooth Proxy](Bluetooth-Proxy)
+- [Kiosk & Lite Mode](Kiosk-and-Lite-Mode)
+
+**Reference**
+- [Hardware Reference](Hardware-Reference)
+- [Building from Source](Building-from-Source)
+- [Troubleshooting](Troubleshooting)
+
+---
+
+[Report an issue](https://github.com/RapierXbox/ShellyElevate/issues)
