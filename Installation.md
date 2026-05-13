@@ -11,6 +11,9 @@ You'll need:
 
 If you've never used `adb` before, install Android Platform Tools. The relevant package on macOS/Linux is `android-platform-tools`, and on Windows you can grab the [official zip](https://developer.android.com/tools/releases/platform-tools).
 
+> [!NOTE]
+> The original Shelly Wall Display (Stargate, SAWD-0A1XX10EU1) doesn't have the developer-mode tap sequence described below. If the tap sequence does nothing on your unit, you need to go through the [Jailbreak](Jailbreak) procedure first to get a root shell and enable ADB. Once ADB is running, the rest of this page applies.
+
 ## 1. Unlock developer mode
 
 This is the only odd part. The Shelly software has developer mode hidden behind a tap sequence on the settings screen. On the device, go to **Settings > About Device**. You'll see two lines, the firmware version and the hardware revision. Tap them in this order:
