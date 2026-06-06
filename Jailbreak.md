@@ -111,7 +111,6 @@ You're now connected. The serial connection is no longer needed; you can keep it
 ```bash
 adb shell pm disable cloud.shelly.stargate
 adb install ultra-small-launcher.apk
-adb install Chrome.apk
 adb install -g ShellyElevate.apk
 ```
 
