@@ -71,6 +71,7 @@ On first launch the settings screen opens automatically. From here, head over to
 The stock Shelly app is still set as the home launcher, which means it'll occasionally try to come back. Most people install a lightweight launcher and pick it as the default:
 
 ```bash
+adb shell pm disable cloud.shelly.stargate
 adb install ultra-small-launcher.apk
 ```
 
