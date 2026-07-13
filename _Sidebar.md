@@ -7,6 +7,7 @@
 - [Installation](Installation)
 - [Jailbreak (UART)](Jailbreak)
 - [First-Time Setup](First-Time-Setup)
+- [Updating](Updating)
 - [Configuration Reference](Configuration-Reference)
 
 **Integration**

@@ -15,6 +15,7 @@ If you're new here, the path is roughly:
 - **[Installation](Installation)**: developer mode, ADB, sideloading the APK, permissions.
 - **[Jailbreak](Jailbreak)**: the harder route via UART (soldering) or MTKClient. Only needed on the original Stargate and a few locked builds.
 - **[First-Time Setup](First-Time-Setup)**: first launch, how to get back into settings, what the bare minimum config is.
+- **[Updating](Updating)**: reinstalling, the in-app updater, and the WebView update on Stargate.
 - **[Configuration Reference](Configuration-Reference)**: every setting key, what it does, the default. The one to bookmark.
 
 ## Talking to it
