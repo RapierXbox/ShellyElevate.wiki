@@ -26,10 +26,11 @@ The exact set depends on which model you have. Entities only appear for hardware
 | Humidity sensor | yes | %, calibrated per model |
 | Light sensor | yes | lux |
 | Proximity sensor | only with proximity hw | cm |
-| Screen brightness sensor | yes | 0-255 |
+| Screen brightness | yes | a **number** (0-255), settable from HA — not just a readout |
+| Night mode switch | yes | red-channel night tint |
 | Sleeping binary sensor | yes | screensaver on/off |
 | Relay switch(es) | by model | 0, 1 or 2 |
-| Input button(s) | by model | wired switch terminal on the back |
+| Input(s) | by model | wired switch terminal on the back, as a **binary sensor** (`PRESS`/`RELEASE`) |
 | Touch buttons | XL / XLi only | event entities, short/long/double/triple |
 | Power button event | V2 models | same press types |
 | Power button last-press timestamp | V2 models | useful for "X seconds since press" automations |
@@ -37,7 +38,7 @@ The exact set depends on which model you have. Entities only appear for hardware
 | Refresh Webview button | yes | reloads the dashboard |
 | Swipe event | yes | one event entity, fires on detected swipe |
 | Dimmer light | if dimmer attached | as a brightness-controlled HA light |
-| Voice assistant status / mute / listen | only if voice enabled | see [Voice Assistant](Voice-Assistant) |
+| Voice assistant status / mute / listen | only if voice enabled | mute is a switch; see [Voice Assistant](Voice-Assistant) |
 | Thermal zones | only if `publishThermalSensors` is on | one sensor per zone |
 
 ## How discovery works
@@ -49,6 +50,8 @@ homeassistant/device/<deviceId>/config
 ```
 
 That's the "MQTT v5 device-level" discovery format: one retained message that describes every entity at once. On a clean shutdown or if you disable HA discovery, ShellyElevate clears that topic by publishing an empty payload to it, so HA forgets the device.
+
+Every entity shares an availability topic tied to the device's last-will (`shellyelevatev2/<id>/status`). When the display drops off the network, the broker publishes `offline` on its behalf and all of the device's entities go **unavailable** in HA, instead of sitting there showing stale values. They come back to `online` on reconnect.
 
 If HA restarts, it broadcasts on `homeassistant/status` with payload `online`. The display picks that up and republishes everything (discovery plus current state), so HA never has stale entities.
 

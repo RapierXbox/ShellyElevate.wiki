@@ -16,6 +16,9 @@ The stock app is the default launcher. Install Ultra Small Launcher (or any smal
 **The HTTP API returns "Please wait N seconds before rebooting".**
 Reboot has a 20-second cooldown from startup, on purpose, so a boot-crash loop doesn't keep restarting the device. Wait it out.
 
+**The display is on the wall and I can't reach it with a cable.**
+Turn on **ADB over WiFi** in settings (or set `adbWifiEnabled: true` over the [HTTP API](HTTP-API#settings-management)), then `adb connect <device-ip>:5555`. It stays enabled across reboots. Turn it back off when you're done — it's unauthenticated. If you can't get into settings at all, the HTTP API on port 8080 is the other way in.
+
 ## WebView & display
 
 **WebView shows "offline" instead of my dashboard.**

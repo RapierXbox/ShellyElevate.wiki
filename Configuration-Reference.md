@@ -27,8 +27,9 @@ A few keys have type quirks; see "Gotchas" at the bottom.
 | Key | Type | Default | What it does |
 |---|---|---|---|
 | `automaticBrightness` | bool | `true` | Track the light sensor. Linear ramp from `minBrightness` at 30 lux to full at 500+ lux. |
-| `brightness` | int (0-255) | system default | Fixed brightness when auto mode is off. |
+| `brightness` | int (0-255) | `255` | Fixed brightness when auto mode is off. |
 | `minBrightness` | int (0-255) | `48` | Floor for auto-brightness. Stops the display going completely black in a dark room. |
+| `nightModeEnabled` | bool | `false` | Red-channel-only tint for night viewing. Also exposed as a switch in Home Assistant and over `POST /device/night_mode`. |
 
 ## Screen saver
 
@@ -36,8 +37,9 @@ A few keys have type quirks; see "Gotchas" at the bottom.
 |---|---|---|---|
 | `screenSaver` | bool | `true` | Enable the screensaver. |
 | `screenSaverDelay` | int (sec) | `45` | Idle time before it kicks in. Minimum 5 in the UI; the API doesn't enforce that. |
-| `screenSaverId` | int | `0` | 0 = screen off, 1 = digital clock, 2 = clock + date. See [Screensavers](Screensavers). |
-| `screenSaverMinBrightness` | int (0-255) | system default | Brightness during the dimmed/clock screensaver. |
+| `screenSaverId` | int | `0` | 0 = screen off, 1 = digital clock, 2 = clock + date, 3 = always-on display (AOD). See [Screensavers](Screensavers). |
+| `screenSaverMinBrightness` | int (0-255) | `48` | Brightness during the dimmed/clock screensaver. Ignored by AOD, which sets its own low brightness. |
+| `sleepOptimizationLevel` | int | `0` | Power saving while asleep. 0 = none, 1 = standard (pause the WebView + throttle the CPU governor), 2 = aggressive (also slow MQTT/Bluetooth/voice). See [Kiosk & Lite Mode](Kiosk-and-Lite-Mode). |
 | `wakeOnProximity` | bool | `true` | Wake on proximity (only if the device has the sensor). Forced off on models without it. |
 | `proximityKeepAwakeSeconds` | int | `30` | After a proximity wake, keep the screen on for this many seconds. |
 | `touchToWake` | bool | (unset) | Wake on touch. |
@@ -56,6 +58,12 @@ A few keys have type quirks; see "Gotchas" at the bottom.
 | Key | Type | Default | What it does |
 |---|---|---|---|
 | `httpServer` | bool | `true` | Start the REST server on port 8080. Port isn't configurable. No auth, so keep it on a trusted LAN. |
+
+## Remote access & debugging
+
+| Key | Type | Default | What it does |
+|---|---|---|---|
+| `adbWifiEnabled` | bool | `false` | ADB over Wi-Fi. Sets the adb TCP port to 5555 and restarts `adbd`, so you can `adb connect <ip>:5555` once the display is wall-mounted with no USB reachable. Re-applied on every boot. Exposes the debug bridge to the whole LAN with no auth, so leave it off unless you need it. See [Installation](Installation#adb-over-wi-fi). |
 
 ## MQTT
 

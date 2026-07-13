@@ -53,8 +53,11 @@ These are the raw SoC/board temperatures, mostly useful for tuning the [dynamic 
 |---|---|---|
 | `relay_state` | `ON` / `OFF` | on change |
 | `relay_state_1` | `ON` / `OFF` | for models with a second relay |
-| `switch_state` | `PRESS` / `RELEASE` | physical wired input on the back |
+| `switch_state` | `PRESS` / `RELEASE` | physical wired input on the back (`switch_state_1` for a second input) |
+| `night_mode` | `ON` / `OFF` | red-channel night mode |
 | `sleeping` | `ON` / `OFF` | screensaver on/off |
+
+In Home Assistant the wired inputs come through as **binary sensors** (`PRESS`/`RELEASE`), not switches; the relays are the switch entities.
 
 ### Buttons & gestures
 
@@ -99,6 +102,8 @@ Send any payload (or the specific one noted) to control the device.
 | `relay_command` | `ON` / `OFF` | toggle relay 0 |
 | `relay_command_1` | `ON` / `OFF` | toggle relay 1 |
 | `dimmer_set` | `ON`, `OFF`, or `0` to `100` | dimmer control |
+| `bri_set` | `0` to `255` | set the screen brightness |
+| `night_mode_set` | `ON` / `OFF` | toggle night mode |
 | `wake` | any | wake the screen |
 | `sleep` | any | sleep the screen / start screensaver |
 | `reboot` | any | reboot the device (20s startup cooldown applies) |
@@ -106,6 +111,8 @@ Send any payload (or the specific one noted) to control the device.
 | `update` | any | re-publish all state |
 | `voice/trigger` | any | start a listen session |
 | `voice/mute_set` | `ON` / `OFF` | mute / unmute voice |
+
+The device only subscribes to the specific command topics above (plus `homeassistant/status`), not the whole `shellyelevatev2/#` tree, so it no longer receives and re-parses its own state publishes.
 
 ## A few quick examples
 

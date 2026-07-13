@@ -46,7 +46,7 @@ The `-g` grants all manifest permissions up front so you don't have to chase pro
 
 ## 4. Grant the extra permissions
 
-A couple of permissions can't be granted by `-g`. They need to go through the AppOps interface:
+A couple of permissions can't be granted by `-g` (`WRITE_SETTINGS`, needed for brightness control, and the battery/doze whitelist). ShellyElevate tries to grant these itself on first launch, so on most devices you don't have to do anything here. If brightness control isn't working, grant them manually through AppOps:
 
 ```bash
 # allow changing screen brightness
@@ -84,6 +84,43 @@ adb reboot
 ```
 
 After the reboot, ShellyElevate starts automatically (a BroadcastReceiver picks up the boot event) and loads whatever URL you configured.
+
+## Optional: make it a system app
+
+Installing as a normal app is enough for everyday use. Promoting ShellyElevate into `/system/priv-app` buys two things: the permissions above are granted automatically and permanently, and the app can update *itself* (see "Updating" below) without a cable. The trade-off is that it needs a writable `/system`, which means a rooted or unlocked device.
+
+The repo ships one-shot bootstrap scripts under `tools/` that do the whole dance over ADB — `adb root`, remount `/system` read-write, push the APK into `/system/priv-app/ShellyElevateV2/`, fix its permissions and SELinux label, grant the AppOps, then reboot:
+
+```bash
+# Linux / macOS
+tools/install-privapp.sh path/to/shellyelevatev2.apk
+
+# Windows (PowerShell)
+tools\install-privapp.ps1 path\to\shellyelevatev2.apk
+```
+
+> [!IMPORTANT]
+> For the in-app self-update to work later, the APK you install this way has to be signed with the **same key** as the releases you'll update to. A release APK from this repo updating to another release from this repo is fine; a locally-signed build won't be able to self-update to official releases.
+
+If the app is already installed and later gains root, it can also promote itself on the next launch. It records that it tried once so a failed promotion never loops.
+
+## Updating
+
+Once installed, there are three ways to update:
+
+- **Reinstall over ADB** — `adb install -r` a newer APK. Always works, needs a cable.
+- **In-app app update** — Settings has a "Check for updates" button that pulls the latest release from GitHub, verifies its signature matches the installed app, and installs it. This only works when ShellyElevate is a system app (see above); the signature check means a tampered or mismatched APK is refused.
+- **WebView update** — on the original Stargate the settings screen can also fetch and stage the OEM WebView update, then reboot to apply it. Only relevant if your WebView is old enough that pages render poorly.
+
+## ADB over Wi-Fi
+
+Once the display is on the wall there's usually no USB port to reach. Turn on **ADB over WiFi** in settings and the device starts listening for adb on port 5555:
+
+```bash
+adb connect <device-ip>:5555
+```
+
+It survives reboots (the app re-enables it on boot). Turn it off when you're done — it exposes the debug bridge to anyone on the LAN with no authentication. See [Configuration Reference](Configuration-Reference#remote-access--debugging).
 
 ## Where to go next
 

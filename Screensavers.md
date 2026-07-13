@@ -1,8 +1,8 @@
 # Screensavers
 
-ShellyElevate ships with three screensaver modes. By default the screensaver is on and the idle timeout is 45 seconds.
+ShellyElevate ships with four screensaver modes. By default the screensaver is on and the idle timeout is 45 seconds.
 
-## The three modes
+## The four modes
 
 You pick one with the `screenSaverId` setting (or via the spinner in the app):
 
@@ -11,6 +11,7 @@ You pick one with the `screenSaverId` setting (or via the spinner in the app):
 | 0 | **Screen off** | Turns the backlight all the way down. The lowest power state. |
 | 1 | **Digital clock** | Big time display, nothing else. |
 | 2 | **Digital clock + date** | Time plus the date in the device's locale. |
+| 3 | **Always-on display (AOD)** | Keeps the dashboard on screen at a low, automatic brightness instead of a clock. The WebView stays visible but is only ticked briefly once a second to keep widgets current while holding power/heat down, so it's not paused the way the other modes pause it. Brightness is chosen automatically; `screenSaverMinBrightness` doesn't apply. |
 
 The clock screensavers respect `screenSaverMinBrightness`. They don't need to be at full brightness, and most people drop them well below normal to avoid lighting up the room.
 
@@ -59,8 +60,9 @@ A summary, full details in [Configuration Reference](Configuration-Reference#scr
 |---|---|---|
 | `screenSaver` | `true` | Master switch. |
 | `screenSaverDelay` | `45` | Idle seconds before kicking in. |
-| `screenSaverId` | `0` | 0 = off, 1 = clock, 2 = clock+date. |
-| `screenSaverMinBrightness` | system default | Brightness during the dimmed/clock modes. |
+| `screenSaverId` | `0` | 0 = off, 1 = clock, 2 = clock+date, 3 = AOD. |
+| `screenSaverMinBrightness` | `48` | Brightness during the dimmed/clock modes (AOD ignores it). |
+| `sleepOptimizationLevel` | `0` | Extra power saving while asleep. 0/1/2 = none/standard/aggressive. |
 | `wakeOnProximity` | `true` | Only on models with the sensor. |
 | `proximityKeepAwakeSeconds` | `30` | Keep-awake after a proximity wake. |
 | `touchToWake` | (unset) | Whether touches wake from off. |

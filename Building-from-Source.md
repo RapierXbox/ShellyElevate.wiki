@@ -22,8 +22,9 @@ adb install -g app/build/outputs/apk/debug/app-debug.apk
 
 If you'd rather build directly:
 
-- **Android SDK** with `compileSdk` 35. Android Studio is the easy installer.
-- **JDK**: Android Studio bundles one; otherwise the SDK requires JDK 17 currently.
+- **Android SDK** with `compileSdk` 36. Android Studio is the easy installer.
+- **JDK 17**: Android Studio bundles one; otherwise install it separately. The build targets Java 17.
+- **Android Studio / AGP**: the project is on **Android Gradle Plugin 9** (Gradle 9.6.1 via the wrapper). AGP 9 needs a recent Android Studio — if the IDE can't sync or shows no run configuration, it's usually too old for AGP 9. Kotlin is built into AGP 9, so there's **no separate Kotlin plugin**; the JVM target is set with `kotlin { compilerOptions { jvmTarget = JvmTarget.JVM_17 } }`.
 - **Gradle wrapper**: the `./gradlew` script in the repo. Don't install gradle separately, just use the wrapper.
 
 ```bash
@@ -34,6 +35,9 @@ If you'd rather build directly:
 
 Minimum / target SDK is 24. These displays don't run anything newer.
 
+> [!NOTE]
+> `gradle.properties` keeps `android.uniquePackageNames=false`. That's not optional — `tensorflow-lite` and `tensorflow-lite-api` both declare the `org.tensorflow.lite` namespace, which AGP 9 rejects by default. Leave it in.
+
 ## GitHub Releases workflow
 
 The repo includes a workflow at `.github/workflows/release-apk.yml` that builds a signed release APK whenever you push a version tag. To cut a release:
@@ -43,9 +47,9 @@ git tag v3.0.0
 git push origin v3.0.0
 ```
 
-The workflow builds `app/build/outputs/apk/release/*.apk` and attaches it to the GitHub release for that tag. The signing key it uses is the project's release key, which is currently configured to be the debug keystore. Fine for non-store distribution but not the same as a Play-Store-quality signing setup.
+The workflow builds `app/build/outputs/apk/release/*.apk` and attaches it to the GitHub release for that tag. It signs with the keystore in the `SIGNING_KEYSTORE_BASE64` / `SIGNING_STORE_PASSWORD` / `SIGNING_KEY_ALIAS` / `SIGNING_KEY_PASSWORD` repository secrets; if those aren't set it falls back to debug signing. On a tag build it passes `SE_RELEASE_VERSION` so the APK's `versionName`/`versionCode` match the tag exactly (otherwise the version is a build-time `3.YYDDD.HHMM` timestamp).
 
-If you fork the project and want your own signed builds, replace the release signing config in `app/build.gradle.kts`.
+Signing key matters for the [in-app self-update](Installation#updating): the app only installs an update whose signature matches the currently-installed one. If you fork and cut your own releases, use a consistent key across them (replace the signing config / secrets), or devices on your builds won't self-update.
 
 ## A few notes about the build
 
@@ -59,10 +63,10 @@ Same as [Installation](Installation):
 
 ```bash
 adb install -g path/to/your-build.apk
-adb shell appops set me.rapierxbox.shellyelevatev2 WRITE_SETTINGS allow
-adb shell dumpsys deviceidle whitelist +me.rapierxbox.shellyelevatev2
 adb reboot
 ```
+
+The app grants `WRITE_SETTINGS` and the doze whitelist itself on first launch, so the manual `appops` / `deviceidle` steps are only needed as a fallback if brightness control doesn't work. See [Installation](Installation#4-grant-the-extra-permissions).
 
 ## Contributing changes
 

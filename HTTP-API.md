@@ -62,7 +62,7 @@ Every valid key is in [Configuration Reference](Configuration-Reference).
 A few details worth knowing:
 
 - Sending `null` for a key removes it.
-- Types are inferred from JSON. A whole number in int range becomes `int`, with a decimal point it becomes `float`. The exceptions are `dynamicTempOffsetBaseline` and `dynamicTempOffsetK`, which are always stored as float regardless.
+- Types are inferred from JSON, but an existing key keeps the type it's already stored as: if a key is already an `int`, a value like `50.5` is rounded and written back as `int` rather than switching the type (this avoids crashing readers that expect an int). New keys follow the JSON: a whole number in int range becomes `int`, a decimal becomes `float`. `dynamicTempOffsetBaseline` and `dynamicTempOffsetK` are always float.
 - A JSON array of strings becomes a `StringSet`. Mixed-type arrays are silently ignored.
 - After the write, the settings change is broadcast internally. Running components react immediately, you don't need to reboot.
 
@@ -101,6 +101,23 @@ curl -X POST http://<device-ip>:8080/device/reboot   # reboot the device
 ```
 
 `reboot` has a 20-second cooldown after startup. If you call it too early it silently refuses (returns `success: false` and shows a toast). This stops the device entering a reboot loop on a crashing boot.
+
+### Night mode
+
+```bash
+curl 'http://<device-ip>:8080/device/night_mode'                 # read -> {"success": true, "state": false}
+curl -X POST http://<device-ip>:8080/device/night_mode \
+  -H "Content-Type: application/json" -d '{"state": true}'       # set
+```
+
+### Open settings / exit
+
+```bash
+curl -X POST http://<device-ip>:8080/device/settings   # open the settings screen on the device
+curl -X POST http://<device-ip>:8080/device/close      # exit the app (System.exit) ~100ms after replying
+```
+
+`close` is mostly useful for scripted restarts (the app is relaunched by the kiosk watchdog / on boot). It's a hard exit, not a graceful one.
 
 ### Dimmer
 

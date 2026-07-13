@@ -31,6 +31,8 @@ ShellyElevate installs a global uncaught-exception handler. When something blows
 
 A few seconds later, the app is back. From the user's perspective it looks like a brief flash and the dashboard reloads.
 
+If the app crashes repeatedly in a short window (more than a handful of times within a minute), the handler stops relaunching. That's deliberate: a crash that happens on every startup would otherwise relaunch every two seconds forever, pinning the CPU and churning the log. In that state the device sits idle instead — reboot it or fix the cause, and it starts clean again. Lite Mode is also honored here, so a crash in Lite Mode doesn't force the WebView activity back up.
+
 If you suspect crashes, the log is reachable via `adb`:
 
 ```bash
@@ -61,6 +63,18 @@ If you forget the gesture, the easier paths are:
 ## Network handling on first load
 
 If Wi-Fi isn't connected yet by the time the WebView wants to load, you'll see an offline page. ShellyElevate retries automatically: 2s, 4s, 8s, 16s, then 30-second polling once the exponential backoff caps out. As soon as the network comes up, the WebView reloads the configured URL. Nothing to do.
+
+## Sleep optimization
+
+An always-on wall panel spends most of its life asleep, so there's an optional power-saving knob for that idle time: `sleepOptimizationLevel` (0/1/2, set in settings or over the API). It only kicks in while the screensaver is active, and unwinds the moment the screen wakes.
+
+| Level | What happens while asleep |
+|---|---|
+| 0 — none | Nothing extra. The screensaver runs as-is. |
+| 1 — standard | The WebView is paused (timers stopped, taken off-screen) and the CPU governor is dropped to a low-power profile. Biggest single win for heat and power; the dashboard resumes instantly on wake. |
+| 2 — aggressive | Everything from standard, plus the background integrations slow down — MQTT publishes drop to a longer interval and Bluetooth/voice back off. Best for the lowest idle draw; costs you some MQTT freshness while the panel is asleep. |
+
+The always-on display screensaver (see [Screensavers](Screensavers)) is a special case: it keeps the dashboard visible, so it isn't paused the way the other modes are.
 
 ## Lite Mode
 
